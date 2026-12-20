@@ -1,0 +1,119 @@
+---
+import { menuPrincipal } from "../data/navegacion";
+import { categorias } from "../data/productos";
+---
+
+<footer class="mi-footer">
+  <div class="footer-contenido">
+    
+   
+    <div class="footer-seccion">
+      <h3>Zona Futbol</h3>
+      <p>Tu tienda favorita para vivir la pasión del fútbol.</p>
+    </div>
+
+    
+    <div class="footer-seccion">
+      <h4>Beneficios</h4>
+      <p>Envíos a nivel nacional</p>
+      <p>Productos 100% originales</p>
+    </div>
+
+   <!-- Reutiliza el arreglo 'menuPrincipal' para generar una lista simple de links 
+  con su ruta (item.href) y texto (item.texto), sin resaltar la página activa. -->
+    <div class="footer-seccion">
+      <h4>Navegación</h4>
+            <ul>
+                {menuPrincipal.map((item) => (
+                    <li>
+                        <a href={item.href}>{item.texto}</a>
+                    </li>
+                ))}
+            </ul>
+    </div>
+
+
+    <!-- Reutiliza la variable de categorias para generar una lista simple de links 
+  con su ruta (cat.slug) y texto (cat.nombre), sin resaltar la página activa. -->
+    <div class="footer-seccion">
+      <h4>Categorías</h4>
+            <ul>
+                {categorias.map((cat) => (
+                    <li>
+                        <a href={`/categoria/${cat.slug}`}>{cat.nombre}</a>
+                    </li>
+                ))}
+            </ul>
+    </div>
+
+  </div>
+
+  
+  <div class="footer-derechos">
+    <p>&copy; 2026 Zona Futbol. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<style>
+  .mi-footer {
+    background-color: #222;
+    color: #fff;
+    padding: 30px 20px 10px 20px;
+    margin-top: 40px;
+  }
+
+  .footer-contenido {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #444;
+  }
+
+  .footer-seccion {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .footer-seccion h3, 
+  .footer-seccion h4 {
+    color: #2ecc71;
+    margin-bottom: 10px;
+  }
+
+  .footer-seccion p {
+    font-size: 14px;
+    color: #ccc;
+    margin: 5px 0;
+  }
+
+  .footer-seccion ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-seccion li {
+    margin-bottom: 5px;
+  }
+
+  .footer-seccion a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .footer-seccion a:hover {
+    color: #2ecc71;
+  }
+
+  .footer-derechos {
+    text-align: center;
+    font-size: 13px;
+    color: #888;
+    padding-top: 15px;
+  }
+</style>

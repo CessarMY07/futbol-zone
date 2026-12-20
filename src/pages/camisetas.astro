@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { productos } from '../data/productos.js';
+import Migas from '../components/Migas.astro';
+const camisetas = [
+  ...productos.slice(6, 22),
+//   ...productos.slice(25, 30)
+];
+---
+
+<Layout>
+    <main style="padding: 40px 20px; max-width: 1000px; margin: 0 auto;">
+		<Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Camisetas" }]} />
+		<h2 style="text-align: center; margin-bottom: 30px;">Nuestros Productos</h2>
+
+		<div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+			{camisetas.map(item => (
+				<ProductCard 
+					id={item.id}
+					nombre={item.nombre} 
+					precio={item.precio} 
+					descripcion={item.descripcion} 
+					imagen={item.imagen} 
+				/>
+			))}
+		</div>
+	</main>
+</Layout>

@@ -1,0 +1,91 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { productos, categorias } from '../data/productos.js';
+const destacadas = productos.slice(0, 6);
+
+const emojisPorCategoria: Record<string, string> = {
+  "la-liga": "🇪🇸",
+  "premier-league": "🇬🇧",
+  "serie-a": "🇮🇹",
+  "bundesliga": "🇩🇪",
+  "ligue-1": "🇫🇷",
+  "liga-pro": "🇪🇨",
+  "balon-ligas": "⚽",
+  "balon-champions": "⚽⭐",
+  "balon-mundial": "⚽🌍",
+};
+---
+
+<Layout>
+	<main style="padding: 40px 20px; max-width: 1000px; margin: 0 auto;">
+		<h1 class="titulo-seccion">Explorar por Competición</h1>
+
+		<div class="categorias-grid">
+			{categorias.map((cat) => (
+				<a href={`/categoria/${cat.slug}`} class="categoria-card">
+					<span class="icono">{emojisPorCategoria[cat.slug]}</span>
+					<span>{cat.nombre}</span>
+				</a>
+			))}
+		</div>
+
+		<div class="bienvenida"></div>
+
+		<h2 style="text-align: center; margin-bottom: 30px;">Productos Destacados</h2>
+
+		<div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+			{destacadas.map(item => (
+				<ProductCard
+					id={item.id} 
+					nombre={item.nombre} 
+					precio={item.precio} 
+					descripcion={item.descripcion} 
+					imagen={item.imagen} 
+				/>
+			))}
+		</div>
+	</main>
+</Layout>
+
+<style>
+	.titulo-seccion {
+		text-align: start;
+		font-size: 1.8rem;
+		font-weight: 800;
+		color: #0f172a;
+		margin-bottom: 24px;
+	}
+
+	.categorias-grid {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+		margin-bottom: 60px;
+	}
+
+	.categoria-card {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		background-color: #ffffff;
+		border: 1px solid #d1d5db;
+		border-radius: 12px;
+		padding: 14px 28px;
+		text-decoration: none;
+		color: #0f172a;
+		font-weight: 600;
+		font-size: 1.05rem;
+		transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+	}
+
+	.categoria-card:hover {
+		transform: translateY(-2px);
+		border-color: #94a3b8;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+	}
+
+	.icono {
+		font-size: 1.2rem;
+	}
+</style>

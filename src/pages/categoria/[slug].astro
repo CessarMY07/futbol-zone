@@ -1,0 +1,96 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { productos, categorias } from '../../data/productos';
+
+export function getStaticPaths() {
+	return categorias.map((cat) => ({
+		params: { slug: cat.slug },
+		props: { nombreCategoria: cat.nombre },
+	}));
+}
+
+const { slug } = Astro.params;
+const { nombreCategoria } = Astro.props;
+
+// Filtramos solo los productos que pertenecen a esta categoría
+const productosFiltrados = productos.filter((item) => item.categoriaSlug === slug);
+---
+
+<Layout>
+	<main class="contenedor">
+		<a href="/" class="volver-link">← Volver al inicio</a>
+
+		<header class="cabecera-categoria">
+			<h1 class="titulo-categoria">{nombreCategoria}</h1>
+			<span class="contador">
+				{productosFiltrados.length} {productosFiltrados.length === 1 ? 'producto' : 'productos'}
+			</span>
+		</header>
+
+		<div class="productos-grid">
+			{productosFiltrados.map((item) => (
+				<ProductCard
+					id={item.id}
+					nombre={item.nombre}
+					precio={item.precio}
+					descripcion={item.descripcion}
+					imagen={item.imagen}
+				/>
+			))}
+		</div>
+	</main>
+</Layout>
+
+<style>
+	.contenedor {
+		padding: 40px 20px;
+		max-width: 1000px;
+		margin: 0 auto;
+	}
+
+	.volver-link {
+		display: inline-block;
+		margin-bottom: 20px;
+		color: #475569;
+		text-decoration: none;
+		font-weight: 600;
+		font-size: 0.95rem;
+		transition: color 0.15s ease;
+	}
+
+	.volver-link:hover {
+		color: #0f172a;
+	}
+
+	.cabecera-categoria {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 12px;
+		border-bottom: 1px solid #e2e8f0;
+		padding-bottom: 16px;
+		margin-bottom: 32px;
+	}
+
+	.titulo-categoria {
+		font-size: 2rem;
+		font-weight: 800;
+		color: #0f172a;
+		margin: 0;
+	}
+
+	.contador {
+		color: #64748b;
+		font-size: 0.95rem;
+		font-weight: 500;
+	}
+
+	.productos-grid {
+		display: flex;
+		gap: 20px;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+</style>

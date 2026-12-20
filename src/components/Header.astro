@@ -1,0 +1,68 @@
+---
+// importa el array junto con la funcion que permite resaltar los links
+import { menuPrincipal, esActivo } from '../data/navegacion';
+
+// Esta línea captura la dirección exacta de la página que el usuario está visitando en ese momento
+//  (sin el nombre del dominio) y la guarda en la variable rutaActual
+const rutaActual = Astro.url.pathname;
+---
+
+<header class="mi-header">
+  <div class="logo">
+    <a href="/">⚽ Zona Futbol</a>
+  </div>
+
+  <!-- Barra de navegación: recorre menuPrincipal para dibujar los enlaces y marca como "activo"
+  el que coincide con la ruta actual -->
+  <nav>
+    <ul class="menu">
+      {menuPrincipal.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={[{ activo: esActivo(item.href, rutaActual) }]}
+          >
+            {item.texto}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .mi-header {
+    background-color: #333;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .logo a {
+    color: #2ecc71;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  .menu {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+  }
+
+  .menu a:hover,
+  .menu a.activo {
+    color: #2ecc71;
+    font-weight: bold;
+  }
+</style>
